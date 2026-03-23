@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel>=0.41.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eu-ai-act-classifier"
+version = "1.0.0"
+description = "Classify AI systems by EU AI Act (Regulation 2024/1689) risk category. CLI + Python library."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "DeviDevs Technologies", email = "contact@devidevs.com"},
+]
+keywords = [
+    "eu-ai-act",
+    "ai-regulation",
+    "risk-classification",
+    "compliance",
+    "ai-governance",
+    "artificial-intelligence",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Legal Industry",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = [
+    "click>=8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4.0",
+    "mypy>=1.8",
+]
+
+[project.scripts]
+ai-act-classify = "ai_act_classifier.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/devidevs/eu-ai-act-risk-classifier"
+Documentation = "https://github.com/devidevs/eu-ai-act-risk-classifier#readme"
+Repository = "https://github.com/devidevs/eu-ai-act-risk-classifier"
+Issues = "https://github.com/devidevs/eu-ai-act-risk-classifier/issues"
+"EU AI Act Consulting" = "https://devidevs.com/eu-ai-act-consulting"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
